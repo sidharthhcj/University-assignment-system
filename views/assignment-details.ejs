@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Assignment Details</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f6f8fb;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #fff;
+      padding: 20px;
+      border-right: 1px solid #ddd;
+      height: 100vh;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #f2f2f2;
+      text-decoration: none;
+      border-radius: 6px;
+      color: #333;
+    }
+
+    .main {
+      flex: 1;
+      padding: 35px;
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .status-badge {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .draft { background:#6c757d; }
+    .submitted { background:#ffc107; color:black; }
+    .approved { background:#28a745; }
+    .rejected { background:#dc3545; }
+
+    .timeline {
+      margin-top: 20px;
+      border-left: 3px solid #007bff;
+      padding-left: 20px;
+    }
+
+    .entry {
+      margin-bottom: 20px;
+    }
+
+    .entry-title {
+      font-weight: bold;
+    }
+
+    .entry-date {
+      color: gray;
+      font-size: 13px;
+    }
+
+    .current-reviewer {
+      background: #e8fff1;
+      padding: 15px;
+      border-radius: 8px;
+      color: #0f5132;
+      font-weight: bold;
+      border-left: 4px solid #28a745;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <a href="/student/dashboard">Dashboard</a>
+    <a href="/student/assignments">All Assignments</a>
+    <a href="/auth/logout">Logout</a>
+  </div>
+
+  <!-- Main Section -->
+  <div class="main">
+
+    <!-- Assignment Overview -->
+    <div class="box">
+      <h1><%= assignment.title %></h1>
+
+      <p><strong>Description:</strong> <%= assignment.description || "No description" %></p>
+
+      <p>
+        <strong>File:</strong>
+        <a href="/student/assignments/<%= assignment._id %>/download" target="_blank">
+          Download File
+        </a>
+      </p>
+
+      <p>
+        <strong>Current Status:</strong>
+        <span class="status-badge <%= assignment.status %>">
+          <%= assignment.status.toUpperCase() %>
+        </span>
+      </p>
+    </div>
+
+    <!-- Approval History -->
+    <div class="box">
+      <h2>Approval History</h2>
+
+      <div class="timeline">
+
+        <% if (assignment.history.length === 0) { %>
+          <p>No history available.</p>
+        <% } %>
+
+        <% assignment.history.forEach(h => { %>
+          <div class="entry">
+
+            <div class="entry-title">
+              <%= h.action.toUpperCase() %> —
+              <%= h.reviewer ? h.reviewer.name : "System" %>
+            </div>
+
+            <div class="entry-date">
+              <%= h.date.toDateString() %>
+            </div>
+
+            <% if (h.remark) { %>
+              <p><strong>Remark:</strong> <%= h.remark %></p>
+            <% } %>
+
+            <% if (h.signature) { %>
+              <p><strong>Signature:</strong> <%= h.signature %></p>
+            <% } %>
+
+          </div>
+        <% }) %>
+
+      </div>
+    </div>
+
+    <!-- Current Reviewer -->
+    <% if (assignment.reviewer) { %>
+      <div class="current-reviewer">
+        Current Reviewer: <%= assignment.reviewer.name %> (<%= assignment.reviewer.role.toUpperCase() %>)
+      </div>
+    <% } %>
+
+  </div>
+
+</body>
+</html>

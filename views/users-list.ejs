@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>All Users</title>
+  <style>
+    body { font-family: Arial; background:#f8f9fa; padding:20px; }
+    h1 { color:#333; }
+
+    .filters { display:flex; gap:10px; margin-bottom:15px; }
+    input, select, button {
+      padding:8px; border:1px solid #ccc; border-radius:5px;
+    }
+
+    table { width:100%; background:white; border-collapse:collapse; }
+    th, td { padding:12px; border-bottom:1px solid #ddd; }
+    th { background:#007bff; color:white; }
+
+    .edit { background:#ffc107; color:white; padding:6px 10px; border:none; border-radius:5px; }
+    .delete { background:#dc3545; color:white; padding:6px 10px; border:none; border-radius:5px; }
+
+    .pagination { margin-top:20px; text-align:center; }
+    .pagination a {
+      padding:8px 12px; margin:0 5px;
+      background:#007bff; color:white; text-decoration:none; border-radius:5px;
+    }
+    .active { background:#0056b3; }
+  </style>
+</head>
+<body>
+
+<h1>All Users</h1>
+
+<!-- Filters -->
+<form method="GET" action="/admin/users" class="filters">
+
+  <input type="text" name="search" value="<%= search %>" placeholder="Search by name or email">
+
+  <select name="role">
+    <option value="">All Roles</option>
+    <option value="student" <%= role === "student" ? "selected" : "" %>>Student</option>
+    <option value="professor" <%= role === "professor" ? "selected" : "" %>>Professor</option>
+    <option value="hod" <%= role === "hod" ? "selected" : "" %>>HOD</option>
+  </select>
+
+  <select name="department">
+    <option value="">All Departments</option>
+    <% departments.forEach(dept => { %>
+      <option value="<%= dept._id %>" <%= departmentFilter == dept._id ? "selected" : "" %>>
+        <%= dept.name %>
+      </option>
+    <% }) %>
+  </select>
+
+  <button type="submit">Filter</button>
+
+</form>
+
+<!-- Users Table -->
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Role</th>
+    <th>Department</th>
+    <th>Actions</th>
+  </tr>
+
+  <% if (users.length > 0) { %>
+    <% users.forEach(user => { %>
+      <tr>
+        <td><%= user.name %></td>
+        <td><%= user.email %></td>
+        <td><%= user.role %></td>
+        <td><%= user.department ? user.department.name : "N/A" %></td>
+
+        <td>
+          <a href="/admin/users/edit/<%= user._id %>">
+            <button class="edit">Edit</button>
+          </a>
+
+          <a href="/admin/users/delete/<%= user._id %>" onclick="return confirm('Delete this user?')">
+            <button class="delete">Delete</button>
+          </a>
+        </td>
+      </tr>
+    <% }) %>
+  <% } else { %>
+    <tr>
+      <td colspan="5" style="text-align:center;">No users found</td>
+    </tr>
+  <% } %>
+
+</table>
+
+<!-- Pagination -->
+<div class="pagination">
+  <% for (let i = 1; i <= totalPages; i++) { %>
+    <a href="?page=<%= i %>&search=<%= search %>&role=<%= role %>&department=<%= departmentFilter %>"
+       class="<%= i === currentPage ? 'active' : '' %>">
+      <%= i %>
+    </a>
+  <% } %>
+</div>
+
+</body>
+</html>

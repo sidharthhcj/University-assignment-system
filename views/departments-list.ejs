@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>All Departments</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8f9fa; margin: 0; padding: 20px; }
+    h1 { color: #333; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+    th { background: #007bff; color: #fff; }
+    tr:hover { background: #f1f1f1; }
+    .actions button {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .edit { background: #ffc107; color: #fff; }
+    .delete { background: #dc3545; color: #fff; }
+    .pagination { margin-top: 20px; text-align: center; }
+    .pagination a {
+      margin: 0 5px;
+      text-decoration: none;
+      background: #007bff;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 5px;
+    }
+    .pagination a.active { background: #0056b3; }
+    .filters {
+      margin-bottom: 20px;
+      display: flex;
+      gap: 10px;
+    }
+    input, select {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>All Departments</h1>
+
+  <div class="filters">
+    <form id="searchForm" method="GET" action="/admin/departments">
+      <input type="text" name="search" value="<%= search %>" placeholder="Search by department name">
+      <select name="type">
+        <option value="">All Types</option>
+        <option value="UG" <%= filterType === "UG" ? "selected" : "" %>>UG</option>
+        <option value="PG" <%= filterType === "PG" ? "selected" : "" %>>PG</option>
+        <option value="Research" <%= filterType === "Research" ? "selected" : "" %>>Research</option>
+      </select>
+      <button type="submit">Filter</button>
+    </form>
+    <a href="/admin/departments/create" style="text-decoration:none; background:#28a745; color:white; padding:8px 12px; border-radius:5px;">+ Add Department</a>
+  </div>
+
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Users</th>
+      <th>Address</th>
+      <th>Actions</th>
+    </tr>
+    <% if (departments.length > 0) { %>
+      <% departments.forEach(dept => { %>
+        <tr>
+          <td><%= dept.name %></td>
+          <td><%= dept.programType %></td>
+          <td><%= dept.userCount %></td>
+          <td><%= dept.address %></td>
+          <td class="actions">
+            <a href="/admin/departments/edit/<%= dept._id %>"><button class="edit">Edit</button></a>
+            <a href="/admin/departments/delete/<%= dept._id %>" onclick="return confirm('Delete this department?')"><button class="delete">Delete</button></a>
+          </td>
+        </tr>
+      <% }) %>
+    <% } else { %>
+      <tr><td colspan="5" style="text-align:center;">No departments found</td></tr>
+    <% } %>
+  </table>
+
+  <div class="pagination">
+    <% for(let i=1; i<=totalPages; i++) { %>
+      <a href="?page=<%= i %>&search=<%= search %>&type=<%= filterType %>" class="<%= i === currentPage ? 'active' : '' %>"><%= i %></a>
+    <% } %>
+  </div>
+</body>
+</html>

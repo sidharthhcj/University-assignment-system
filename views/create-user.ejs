@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create User</title>
+  <style>
+    body { font-family: Arial; background: #f8f9fa; padding: 30px; }
+    .box { max-width: 500px; margin: auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 0 8px rgba(0,0,0,0.1); }
+    h1 { text-align: center; }
+    label { display: block; margin: 10px 0 5px; }
+    input, select {
+      width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;
+    }
+    button {
+      width: 100%; margin-top: 20px; padding: 10px;
+      background: #007bff; color:white; border:none; border-radius:5px;
+    }
+    .error { color:red; text-align:center; }
+    .success { color:green; text-align:center; }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h1>Create User</h1>
+
+  <% if (error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+
+  <% if (success) { %>
+    <p class="success"><%= success %></p>
+  <% } %>
+
+  <form method="POST" action="/admin/users/create">
+
+    <label>Name</label>
+    <input type="text" name="name" required>
+
+    <label>Email</label>
+    <input type="email" name="email" required>
+
+    <label>Password (optional)</label>
+    <input type="password" name="password" placeholder="Leave empty for default password">
+
+    <label>Phone</label>
+    <input type="text" name="phone">
+
+    <label>Department</label>
+    <select name="department" required>
+      <option value="">Select Department</option>
+      <% departments.forEach(dept => { %>
+        <option value="<%= dept._id %>"><%= dept.name %></option>
+      <% }) %>
+    </select>
+
+    <label>Role</label>
+    <select name="role" required>
+      <option value="">Select Role</option>
+      <option value="student">Student</option>
+      <option value="professor">Professor</option>
+      <option value="hod">HOD</option>
+    </select>
+
+    <button type="submit">Create User</button>
+  </form>
+</div>
+
+</body>
+</html>

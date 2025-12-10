@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HOD Dashboard</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f8f9fa;
+      margin: 0;
+      display: flex;
+    }
+
+    .sidebar {
+      width: 220px;
+      background: white;
+      padding: 20px;
+      border-right: 1px solid #ddd;
+      height: 100vh;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #f2f2f2;
+      text-decoration: none;
+      color: #333;
+      border-radius: 6px;
+    }
+
+    .sidebar a:hover {
+      background: #007bff;
+      color: white;
+    }
+
+    .main {
+      flex: 1;
+      padding: 30px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      padding: 20px;
+      width: 200px;
+      border-radius: 10px;
+      background: white;
+      text-align: center;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    .pending { background:#fff4d6; }
+    .total { background:#d6f5ff; }
+
+    .assignment-box {
+      background: white;
+      padding: 15px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 0 4px rgba(0,0,0,0.1);
+    }
+
+    button {
+      padding: 7px 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .review-btn { background: #007bff; color: white; }
+  </style>
+</head>
+
+<body>
+
+  <div class="sidebar">
+    <a href="/hod/dashboard">Dashboard</a>
+    <a href="/auth/logout" style="color:red;">Logout</a>
+  </div>
+
+  <div class="main">
+    <h1>HOD Dashboard</h1>
+
+    <div class="stats">
+      <div class="card pending">
+        <h3>Forwarded Pending</h3>
+        <h2><%= stats.pending %></h2>
+      </div>
+
+      <div class="card total">
+        <h3>Total Assignments</h3>
+        <h2><%= stats.total %></h2>
+      </div>
+    </div>
+
+    <h2>Assignments Forwarded to You</h2>
+
+    <% if (assignments.length === 0) { %>
+      <p>No forwarded assignments found.</p>
+    <% } %>
+
+    <% assignments.forEach(a => { %>
+      <div class="assignment-box">
+        <div>
+          <b><%= a.title %></b><br>
+          Student: <%= a.student.name %><br>
+          Previous Reviewer: <%= a.reviewer?.name %>
+        </div>
+
+        <div>
+          <a href="/hod/assignments/<%= a._id %>/review">
+            <button class="review-btn">Review</button>
+          </a>
+        </div>
+      </div>
+    <% }) %>
+
+  </div>
+</body>
+</html>

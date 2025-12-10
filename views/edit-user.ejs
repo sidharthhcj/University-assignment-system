@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Edit User</title>
+  <style>
+    body { font-family: Arial; background:#f8f9fa; padding:30px; }
+    .container { max-width:500px; margin:auto; background:white; padding:25px; border-radius:10px; box-shadow:0 0 8px rgba(0,0,0,0.1); }
+    input, select { width:100%; padding:10px; margin-bottom:12px; border:1px solid #ccc; border-radius:5px; }
+    button { width:100%; background:#007bff; color:white; padding:10px; border:none; border-radius:5px; }
+    .error { color:red; text-align:center; }
+    .success { color:green; text-align:center; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Edit User</h2>
+
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+  <% if (success) { %><p class="success"><%= success %></p><% } %>
+
+  <form method="POST" action="/admin/users/edit/<%= user._id %>">
+
+    <input type="text" name="name" value="<%= user.name %>" required>
+
+    <input type="email" name="email" value="<%= user.email %>" required>
+
+    <input type="text" name="phone" value="<%= user.phone %>" placeholder="Phone">
+
+    <select name="department" required>
+      <% departments.forEach(dept => { %>
+        <option value="<%= dept._id %>" <%= user.department == dept._id ? "selected" : "" %>>
+          <%= dept.name %>
+        </option>
+      <% }) %>
+    </select>
+
+    <!-- ✅ Role cannot be changed -->
+    <input type="text" value="<%= user.role %>" disabled>
+
+    <!-- ✅ Optional new password -->
+    <input type="password" name="password" placeholder="Enter new password (optional)">
+
+    <button type="submit">Update User</button>
+  </form>
+
+</div>
+
+</body>
+</html>

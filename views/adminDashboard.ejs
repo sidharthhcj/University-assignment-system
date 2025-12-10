@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      display: flex;
+      height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background-color: #ffffff;
+      padding: 20px;
+      border-right: 1px solid #e0e0e0;
+    }
+
+    .sidebar h2 {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .sidebar a {
+      display: block;
+      text-decoration: none;
+      background: #f2f2f2;
+      color: #333;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      transition: 0.2s;
+    }
+
+    .sidebar a:hover {
+      background: #007bff;
+      color: #fff;
+    }
+
+    /* Main content */
+    .main {
+      flex-grow: 1;
+      padding: 40px;
+    }
+
+    .main h1 {
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 250px);
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .card h3 {
+      color: #555;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .card h1 {
+      margin: 0;
+      color: #222;
+      font-size: 36px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 13px;
+      color: #777;
+      background: #fff;
+      border-top: 1px solid #ddd;
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <h2>Navigation</h2>
+      <a href="/admin/departments">Departments</a>
+        <a href="/admin/departments/create">Add Department</a> <!-- ✅ new link -->
+      <a href="/admin/users">Users</a>
+<a href="/admin/users/create">Add User</a>
+      <a href="/auth/logout">Logout</a>
+
+    </div>
+
+    <div class="main">
+      <h1>Dashboard Overview</h1>
+      <div class="cards">
+        <div class="card" style="background-color: #f0f7ff;">
+          <h3>Total Departments</h3>
+          <h1><%= totalDepartments %></h1>
+        </div>
+        <div class="card" style="background-color: #ecfdf5;">
+          <h3>Total Students</h3>
+          <h1><%= totalStudents %></h1>
+        </div>
+        <div class="card" style="background-color: #fff7ed;">
+          <h3>Total Professors</h3>
+          <h1><%= totalProfessors %></h1>
+        </div>
+        <div class="card" style="background-color: #f5f3ff;">
+          <h3>Total HODs</h3>
+          <h1><%= totalHODs %></h1>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    © 2025 Admin Dashboard. All rights reserved.
+  </div>
+</body>
+</html>

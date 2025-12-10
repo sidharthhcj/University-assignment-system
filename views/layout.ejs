@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; display: flex; background: #f8f9fa; }
+    .sidebar {
+      width: 220px; background: #ffffff; height: 100vh;
+      box-shadow: 2px 0 5px rgba(0,0,0,0.1); padding: 20px;
+      position: fixed; top: 0; left: 0;
+    }
+    .sidebar h2 { font-size: 18px; color: #333; margin-bottom: 20px; }
+    .sidebar a {
+      display: block; color: #333; text-decoration: none;
+      padding: 10px; border-radius: 6px; margin-bottom: 10px;
+      background: #f2f2f2; transition: 0.2s;
+    }
+    .sidebar a:hover, .sidebar a.active {
+      background: #007bff; color: white;
+    }
+    .content {
+      margin-left: 240px; padding: 30px; width: calc(100% - 240px);
+    }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/departments">Departments</a>
+    <a href="/admin/departments/create">Add Department</a>
+    <a href="/admin/users">Users</a>
+    <a href="/auth/logout" style="background:#dc3545;color:white;">Logout</a>
+  </div>
+
+
+    <!-- Dynamic content from child views -->
+    <%- body %>
+  </div>
+</body>
+</html>

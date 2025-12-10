@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>My Assignments</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      margin: 0;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #fff;
+      padding: 20px;
+      border-right: 1px solid #ddd;
+      height: 100vh;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #f2f2f2;
+      text-decoration: none;
+      color: #333;
+      border-radius: 6px;
+    }
+
+    .sidebar a:hover {
+      background: #007bff;
+      color: white;
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      padding: 30px;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    /* Filter */
+    .filters {
+      margin-bottom: 15px;
+    }
+
+    select {
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      background: white;
+      border-collapse: collapse;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    }
+
+    th,
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+
+    th {
+      background: #007bff;
+      color: white;
+    }
+
+    tr:hover {
+      background: #f5f5f5;
+    }
+
+    /* Status Badges */
+    .badge {
+      padding: 6px 10px;
+      border-radius: 6px;
+      color: white;
+      font-size: 13px;
+    }
+
+    .draft {
+      background: #6c757d;
+    }
+
+    .submitted {
+      background: #ffc107;
+      color: black;
+    }
+
+    .approved {
+      background: #28a745;
+    }
+
+    .rejected {
+      background: #dc3545;
+    }
+
+    .action-btn {
+      padding: 6px 10px;
+      background: #ffc107;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <a href="/student/dashboard">Dashboard</a>
+    <a href="/student/assignments">All Assignments</a>
+    <a href="/student/assignments/upload">Upload Assignment</a>
+    <a href="/student/assignments/bulk-upload">Bulk Upload</a>
+    <a href="/auth/logout" style="color:red;">Logout</a>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+
+    <h1>My Assignments</h1>
+
+    <!-- Filters -->
+    <form class="filters" method="GET" action="/student/assignments">
+      <select name="status" onchange="this.form.submit()">
+        <option value="">All Status</option>
+        <option value="draft" <%= statusFilter==="draft" ? "selected" : "" %>>Draft</option>
+        <option value="submitted" <%= statusFilter==="submitted" ? "selected" : "" %>>Submitted</option>
+        <option value="approved" <%= statusFilter==="approved" ? "selected" : "" %>>Approved</option>
+        <option value="rejected" <%= statusFilter==="rejected" ? "selected" : "" %>>Rejected</option>
+      </select>
+    </form>
+
+    <!-- Assignments Table -->
+    <table>
+      <tr>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Status</th>
+        <th>Submitted Date</th>
+        <th>Reviewer</th>
+        <th>Action</th> <!-- NEW COLUMN -->
+      </tr>
+
+      <% if (assignments.length > 0) { %>
+        <% assignments.forEach(a => { %>
+
+          <tr>
+            <!-- Clickable Title only -->
+            <td>
+              <a href="/student/assignments/<%= a._id %>" style="text-decoration:none;color:#007bff;">
+                <%= a.title %>
+              </a>
+            </td>
+
+            <td><%= a.category %></td>
+
+            <td>
+              <span class="badge <%= a.status %>">
+                <%= a.status.toUpperCase() %>
+              </span>
+            </td>
+
+            <td><%= a.createdAt ? a.createdAt.toDateString() : "N/A" %></td>
+
+            <td><%= a.reviewer ? a.reviewer.name : "Not Assigned" %></td>
+
+            <!-- ACTION BUTTON -->
+            <td>
+  <% if (a.status === "draft") { %>
+    <a href="/student/assignments/<%= a._id %>/submit">
+      <button class="action-btn">Submit for Review</button>
+    </a>
+  <% } else if (a.status === "rejected") { %>
+    <a href="/student/assignments/<%= a._id %>/resubmit">
+      <button class="action-btn" style="background:#17a2b8;">Resubmit</button>
+    </a>
+  <% } else { %>
+    -
+  <% } %>
+</td>
+
+
+          </tr>
+
+        <% }) %>
+      <% } else { %>
+
+        <tr>
+          <td colspan="6" style="text-align:center; padding:20px;">
+            No assignments found.
+          </td>
+        </tr>
+
+      <% } %>
+
+    </table>
+
+  </div>
+
+</body>
+
+</html>

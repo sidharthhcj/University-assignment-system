@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Department</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8f9fa; padding: 30px; }
+    .container { max-width: 500px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 0 8px rgba(0,0,0,0.1); }
+    h1 { text-align: center; color: #333; }
+    label { display: block; margin: 15px 0 5px; color: #444; }
+    input, select, textarea {
+      width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px;
+    }
+    button {
+      width: 100%; margin-top: 20px; padding: 10px; background: #007bff; color: white;
+      border: none; border-radius: 5px; cursor: pointer;
+    }
+    button:hover { background: #0056b3; }
+    .message { text-align: center; margin-top: 10px; font-weight: bold; }
+    .error { color: red; }
+    .success { color: green; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Edit Department</h1>
+
+    <% if (error) { %>
+      <p class="message error"><%= error %></p>
+    <% } %>
+
+    <% if (success) { %>
+      <p class="message success"><%= success %></p>
+    <% } %>
+
+    <form method="POST" action="/admin/departments/<%= department._id %>/update">
+      <label for="name">Department Name</label>
+      <input type="text" id="name" name="name" value="<%= department.name %>" required>
+
+      <label for="programType">Program Type</label>
+      <select id="programType" name="programType" required>
+        <option value="UG" <%= department.programType === "UG" ? "selected" : "" %>>Undergraduate (UG)</option>
+        <option value="PG" <%= department.programType === "PG" ? "selected" : "" %>>Postgraduate (PG)</option>
+        <option value="Research" <%= department.programType === "Research" ? "selected" : "" %>>Research</option>
+      </select>
+
+      <label for="address">Address</label>
+      <textarea id="address" name="address" rows="3" required><%= department.address %></textarea>
+
+      <button type="submit">Update Department</button>
+    </form>
+  </div>
+</body>
+</html>
