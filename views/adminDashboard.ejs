@@ -3,10 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <title>Admin Dashboard</title>
+
+  <!-- Google Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
   <style>
     body {
-      font-family: Arial, sans-serif;
-      background-color: #f8f9fa;
+      font-family: "Segoe UI", sans-serif;
+      background-color: #f3f6fb;
       margin: 0;
       padding: 0;
     }
@@ -21,28 +25,44 @@
       width: 220px;
       background-color: #ffffff;
       padding: 20px;
-      border-right: 1px solid #e0e0e0;
+      border-right: 1px solid #dfe6f3;
     }
 
     .sidebar h2 {
       font-size: 18px;
       margin-bottom: 20px;
-      color: #333;
+      color: #0d47a1;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sidebar h2 .material-icons {
+      font-size: 22px;
+      color: #0d47a1;
     }
 
     .sidebar a {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 10px;
       text-decoration: none;
-      background: #f2f2f2;
-      color: #333;
+      background: #f2f5ff;
+      color: #0d47a1;
       padding: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       border-radius: 6px;
-      transition: 0.2s;
+      font-weight: 500;
+      border: 1px solid #e1e7f3;
+    }
+
+    .sidebar a .material-icons {
+      font-size: 20px;
     }
 
     .sidebar a:hover {
-      background: #007bff;
+      background: #0d47a1;
       color: #fff;
     }
 
@@ -53,13 +73,15 @@
     }
 
     .main h1 {
-      color: #333;
+      color: #0d47a1;
       margin-bottom: 30px;
+      font-size: 26px;
+      font-weight: 700;
     }
 
     .cards {
       display: grid;
-      grid-template-columns: repeat(2, 250px);
+      grid-template-columns: repeat(2, 260px);
       gap: 20px;
     }
 
@@ -67,70 +89,110 @@
       background: #fff;
       border-radius: 10px;
       padding: 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border-left: 4px solid #0d47a1;
     }
 
     .card h3 {
-      color: #555;
-      font-size: 16px;
-      margin-bottom: 10px;
+      color: #0d47a1;
+      font-size: 15px;
+      margin-bottom: 8px;
+      font-weight: 600;
     }
 
     .card h1 {
       margin: 0;
-      color: #222;
-      font-size: 36px;
+      color: #0a2768;
+      font-size: 32px;
+      font-weight: 800;
     }
 
     .footer {
       text-align: center;
       padding: 15px;
       font-size: 13px;
-      color: #777;
-      background: #fff;
-      border-top: 1px solid #ddd;
+      color: #0d47a1;
+      background: #ffffff;
+      border-top: 1px solid #dbe3ef;
       position: absolute;
       bottom: 0;
       width: 100%;
     }
   </style>
 </head>
-<body>
-  <div class="container">
-    <div class="sidebar">
-      <h2>Navigation</h2>
-      <a href="/admin/departments">Departments</a>
-        <a href="/admin/departments/create">Add Department</a> <!-- ✅ new link -->
-      <a href="/admin/users">Users</a>
-<a href="/admin/users/create">Add User</a>
-      <a href="/auth/logout">Logout</a>
 
+<body>
+
+  <div class="container">
+
+    <div class="sidebar">
+      <h2><span class="material-icons">dashboard</span> Dashboard</h2>
+      
+  <a href="/admin/dashboard">
+    <span class="material-icons">dashboard</span>
+    Dashboard
+  </a>
+ 
+
+      <a href="/admin/departments">
+        <span class="material-icons">apartment</span>
+        Departments
+      </a>
+
+      <a href="/admin/departments/create">
+        <span class="material-icons">add_circle</span>
+        Add Department
+      </a>
+
+      <a href="/admin/users">
+        <span class="material-icons">group</span>
+        Users
+      </a>
+
+      <a href="/admin/users/create">
+        <span class="material-icons">person_add</span>
+        Add User
+      </a>
+
+      <a href="/auth/logout">
+        <span class="material-icons">logout</span>
+        Logout
+      </a>
     </div>
 
     <div class="main">
       <h1>Dashboard Overview</h1>
+
       <div class="cards">
-        <div class="card" style="background-color: #f0f7ff;">
+
+        <div class="card">
           <h3>Total Departments</h3>
           <h1><%= totalDepartments %></h1>
         </div>
-        <div class="card" style="background-color: #ecfdf5;">
+
+        <div class="card">
           <h3>Total Students</h3>
           <h1><%= totalStudents %></h1>
         </div>
-        <div class="card" style="background-color: #fff7ed;">
+
+        <div class="card">
           <h3>Total Professors</h3>
           <h1><%= totalProfessors %></h1>
         </div>
-        <div class="card" style="background-color: #f5f3ff;">
+
+        <div class="card">
           <h3>Total HODs</h3>
           <h1><%= totalHODs %></h1>
         </div>
+
       </div>
     </div>
+
   </div>
+
   <div class="footer">
-    © 2025 Admin Dashboard. All rights reserved.
+    © 2025 University Assignment System — Admin Dashboard
   </div>
+
 </body>
 </html>

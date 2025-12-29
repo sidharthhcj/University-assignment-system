@@ -4,101 +4,148 @@
   <meta charset="UTF-8">
   <title>Bulk Upload Assignments</title>
 
+  <!-- GOOGLE ICONS -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
   <style>
     body {
-      font-family: Arial, sans-serif;
-      background: #f8f9fa;
       margin: 0;
       padding: 0;
+      font-family: 'Segoe UI', Arial;
+      background: #eef2f7;
       display: flex;
-    }
-
-    /* Sidebar */
-    .sidebar {
-      width: 220px;
-      background: #ffffff;
-      padding: 20px;
-      border-right: 1px solid #e0e0e0;
       height: 100vh;
+      overflow: hidden;
     }
 
-    .sidebar h2 {
-      font-size: 18px;
-      margin-bottom: 20px;
-      color: #333;
+    /* ======================= SIDEBAR ======================= */
+    .sidebar {
+      width: 240px;
+      background: #ffffff;
+      padding: 30px 20px;
+      border-right: 1px solid #dce3ee;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
     }
 
-    .sidebar a {
-      display: block;
+    .sidebar-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #0056d6;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .menu-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: #f7f9fb;
+      border-radius: 10px;
+      cursor: pointer;
       text-decoration: none;
-      background: #f2f2f2;
       color: #333;
-      padding: 10px;
-      margin-bottom: 10px;
-      border-radius: 6px;
+      font-size: 15px;
       transition: 0.2s;
     }
 
-    .sidebar a:hover {
-      background: #007bff;
-      color: #fff;
+    .menu-btn .material-icons {
+      font-size: 20px;
     }
 
-    /* Main container */
+    .menu-btn:hover {
+      background: #0056d6;
+      color: white;
+      transform: translateX(4px);
+    }
+
+    .logout {
+      color: red !important;
+      font-weight: bold;
+    }
+
+
+    /* ======================= MAIN ======================= */
+    .main {
+      flex: 1;
+      padding: 40px;
+      overflow-y: auto;
+      display: flex;
+      justify-content: center;
+    }
+
     .container {
-      max-width: 550px;
-      margin: 50px auto;
+      width: 520px;
       background: white;
-      padding: 30px;
-      border-radius: 10px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 35px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     h1 {
       text-align: center;
+      color: #003b99;
       margin-bottom: 25px;
-      color: #333;
     }
 
     label {
-      display: block;
+      font-weight: 600;
       margin-top: 15px;
-      font-weight: bold;
-      color: #444;
+      display: block;
+      color: #333;
+      margin-bottom: 5px;
     }
 
     input, textarea, select {
       width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      margin-top: 5px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #c9d6e3;
       font-size: 14px;
+      background: #f9fbff;
+      transition: 0.2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #0056d6;
+      background: #ffffff;
+      box-shadow: 0 0 5px rgba(0,86,214,0.3);
     }
 
     button {
       width: 100%;
-      margin-top: 25px;
       padding: 12px;
-      background: #007bff;
-      border: none;
+      background: #0056d6;
       color: white;
-      font-size: 16px;
-      border-radius: 6px;
+      border: none;
+      border-radius: 8px;
       cursor: pointer;
+      font-size: 16px;
+      margin-top: 25px;
       transition: 0.2s;
     }
 
     button:hover {
-      background: #0056b3;
+      background: #003b99;
+      transform: translateY(-1px);
     }
 
+    /* Messages */
     .message {
       text-align: center;
-      margin-bottom: 15px;
       font-weight: bold;
+      margin-bottom: 15px;
+      font-size: 15px;
     }
-
     .error { color: red; }
     .success { color: green; }
 
@@ -107,50 +154,75 @@
 
 <body>
 
-  <!-- Sidebar -->
+  <!-- SIDEBAR -->
   <div class="sidebar">
-    <h2>Navigation</h2>
-    <a href="/student/dashboard">Dashboard</a>
-    <a href="/student/assignments">All Assignments</a>
-    <a href="/student/profile">Profile</a>
-    <a href="/auth/logout" style="color:red;">Logout</a>
+
+    <div class="sidebar-title">Student Panel</div>
+
+    <a class="menu-btn" href="/student/dashboard">
+      <span class="material-icons">dashboard</span>
+      Dashboard
+    </a>
+
+    <a class="menu-btn" href="/student/assignments">
+      <span class="material-icons">folder</span>
+      My Assignments
+    </a>
+
+    <!-- <a class="menu-btn" href="/student/assignments/upload">
+      <span class="material-icons">upload_file</span>
+      Upload Assignment
+    </a> -->
+
+    <a class="menu-btn" href="/student/assignments/bulk-upload">
+      <span class="material-icons">file_upload</span>
+      Bulk Upload
+    </a>
+
+    <a class="menu-btn logout" href="/auth/logout">
+      <span class="material-icons">logout</span>
+      Logout
+    </a>
+
   </div>
 
-  <!-- Main form -->
-  <div class="container">
+  <!-- MAIN CONTENT -->
+  <div class="main">
+    <div class="container">
 
-    <h1>Bulk Upload Assignments</h1>
+      <h1>Bulk Upload</h1>
 
-    <% if (error) { %>
-      <p class="message error"><%= error %></p>
-    <% } %>
+      <% if (error) { %>
+        <p class="message error"><%= error %></p>
+      <% } %>
 
-    <% if (success) { %>
-      <p class="message success"><%= success %></p>
-    <% } %>
+      <% if (success) { %>
+        <p class="message success"><%= success %></p>
+      <% } %>
 
-    <form action="/student/assignments/bulk-upload" method="POST" enctype="multipart/form-data">
+      <form action="/student/assignments/bulk-upload" method="POST" enctype="multipart/form-data">
 
-      <label> Title </label>
-      <input type="text" name="title" placeholder="e.g. Assignment Set 1">
+        <label>Title</label>
+        <input type="text" name="title" placeholder="e.g., Assignment Set 1">
 
-      <label>Description </label>
-      <textarea name="description" rows="3" required></textarea>
+        <label>Description</label>
+        <textarea name="description" rows="3" required></textarea>
 
-      <label>Category</label>
-      <select name="category" required>
-        <option value="assignment">Assignment</option>
-        <option value="thesis">Thesis</option>
-        <option value="report">Report</option>
-      </select>
+        <label>Category</label>
+        <select name="category" required>
+          <option value="assignment">Assignment</option>
+          <option value="thesis">Thesis</option>
+          <option value="report">Report</option>
+        </select>
 
-      <label>Select PDFs (Max 5)</label>
-      <input type="file" name="files" accept="application/pdf" multiple required>
+        <label>Select PDFs (Max 5)</label>
+        <input type="file" name="files" accept="application/pdf" multiple required>
 
-      <button type="submit">Upload All Files</button>
+        <button type="submit">Upload All Files</button>
 
-    </form>
+      </form>
 
+    </div>
   </div>
 
 </body>

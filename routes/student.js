@@ -249,12 +249,12 @@ router.get("/assignments/:id/download", verifyToken, isStudent, async (req, res)
     res.status(500).send("Error downloading file");
   }
 });
-
-
+// ✅ GET: Resubmit Assignment Page
 router.get("/assignments/:id/resubmit", verifyToken, isStudent, async (req, res) => {
   try {
     const assignment = await Assignment.findById(req.params.id)
-      .populate("reviewer", "name");
+      .populate("reviewer", "name")
+      .populate("history.reviewer", "name");
 
     if (!assignment) return res.status(404).send("Assignment not found");
 
@@ -262,8 +262,15 @@ router.get("/assignments/:id/resubmit", verifyToken, isStudent, async (req, res)
       return res.send("Only rejected assignments can be resubmitted.");
     }
 
+    // ✔ Fetch last rejection correctly
+    const lastRejection = assignment.history
+      .slice()
+      .reverse()
+      .find(h => h.action === "rejected");
+
     res.render("resubmit-assignment", {
       assignment,
+      lastRejection, // <-- send to EJS
       error: null,
       success: null
     });
@@ -273,5 +280,47 @@ router.get("/assignments/:id/resubmit", verifyToken, isStudent, async (req, res)
     res.status(500).send("Server Error loading resubmit page");
   }
 });
+// ✅ POST: Resubmit Assignment
+router.post(
+  "/assignments/:id/resubmit",
+  verifyToken,
+  isStudent,
+  upload.single("file"),
+  async (req, res) => {
+    try {
+      const assignmentId = req.params.id;
+
+      if (!req.file) {
+        return res.send("Please upload a new PDF file.");
+      }
+
+      // Fetch assignment to reassign to same reviewer again
+      const assignment = await Assignment.findById(assignmentId);
+
+      await Assignment.findByIdAndUpdate(assignmentId, {
+        status: "submitted",
+        filePath: req.file.path,
+
+        $push: {
+          history: {
+            action: "resubmitted",
+            remark: req.body.notes || "Resubmitted by student",
+            date: new Date(),
+            reviewer: assignment.reviewer // <-- old reviewer again
+          }
+        }
+      });
+
+      res.redirect("/student/assignments");
+
+    } catch (error) {
+      console.log("Resubmit Error:", error);
+      res.status(500).send("Error during resubmission");
+    }
+  }
+);
+
+
+
 
 export default router;

@@ -30,7 +30,7 @@ const assignmentSchema = new mongoose.Schema({
   history: [
     {
       action: String,       // submitted / approved / rejected
-      remark: String,       // comment from reviewer
+      remarks: String,       // comment from reviewer
       date: { type: Date, default: Date.now },
 
       reviewer: {

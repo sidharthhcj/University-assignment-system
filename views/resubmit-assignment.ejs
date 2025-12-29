@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Resubmit Assignment</title>
+
+  <style>
+    body { font-family: Arial; background: #f3f6fb; padding:20px; }
+    .container {
+      width: 800px; margin:auto; background:white; padding:20px;
+      border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1);
+    }
+    .reason-box {
+      background:#ffe6e6; border-left:4px solid red;
+      padding:10px; margin-bottom:20px;
+    }
+    input, textarea {
+      width:100%; padding:10px; margin-bottom:15px;
+      border-radius:6px; border:1px solid #ccc;
+    }
+    .btn{
+      background:#007bff; color:white; padding:12px 20px;
+      border:none; border-radius:6px; cursor:pointer;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <h2>Resubmit Assignment</h2>
+
+  <div class="reason-box">
+<h3>Rejection Reason:</h3>
+
+<p style="padding:10px; background:#ffe5e5; border-radius:6px; color:#900;">
+  <%= lastRejection ? lastRejection.remarks : "No remarks available" %>
+</p>
+
+<p><b>Current Reviewer:</b> <%= assignment.reviewer.name %></p>
+
+
+  <form action="/student/assignments/<%= assignment._id %>/resubmit" method="POST" enctype="multipart/form-data">
+
+    <label>Upload New PDF File:</label>
+    <input type="file" name="file" required>
+
+    <label>Add Additional Notes (optional):</label>
+    <textarea name="notes" placeholder="Write something..."></textarea>
+
+    <button class="btn">Submit Updated Assignment</button>
+
+  </form>
+
+</div>
+</body>
+</html>

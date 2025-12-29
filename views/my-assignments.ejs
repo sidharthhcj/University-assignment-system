@@ -5,138 +5,190 @@
   <meta charset="UTF-8">
   <title>My Assignments</title>
 
+  <!-- Google Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
   <style>
     body {
-      font-family: Arial, sans-serif;
-      background: #f8f9fa;
       margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #eef2f7;
       display: flex;
-    }
-
-    /* Sidebar */
-    .sidebar {
-      width: 220px;
-      background: #fff;
-      padding: 20px;
-      border-right: 1px solid #ddd;
       height: 100vh;
+      overflow: hidden;
     }
 
-    .sidebar a {
-      display: block;
-      padding: 10px;
-      margin-bottom: 10px;
-      background: #f2f2f2;
-      text-decoration: none;
+    /* ================= SIDEBAR ================= */
+    .sidebar {
+      width: 240px;
+      background: #ffffff;
+      padding: 30px 20px;
+      border-right: 1px solid #dce3ee;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.05);
+    }
+
+    .sidebar-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #0056d6;
+      text-align: center;
+    }
+
+    .menu-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: #f7f9fb;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: 0.2s;
       color: #333;
-      border-radius: 6px;
     }
 
-    .sidebar a:hover {
-      background: #007bff;
+    .menu-btn:hover {
+      background: #0056d6;
       color: white;
+      transform: translateX(4px);
     }
 
-    /* Main */
+    .menu-btn .material-icons {
+      font-size: 20px;
+    }
+
+    .logout {
+      color: #e91c1c !important;
+      font-weight: bold;
+    }
+
+    /* ================= MAIN AREA ================= */
     .main {
       flex: 1;
-      padding: 30px;
+      padding: 40px;
+      overflow-y: auto;
     }
 
     h1 {
-      font-size: 26px;
-      margin-bottom: 20px;
-      color: #333;
+      color: #003b99;
+      font-size: 28px;
+      margin-top: 0;
     }
 
-    /* Filter */
-    .filters {
-      margin-bottom: 15px;
-    }
-
-    select {
-      padding: 8px;
-      border-radius: 5px;
+    /* Filters */
+    .filters select {
+      padding: 10px;
+      border-radius: 8px;
       border: 1px solid #ccc;
+      background: white;
+      font-size: 14px;
+      margin-bottom: 20px;
     }
 
-    /* Table */
+    /* ================= TABLE ================= */
     table {
       width: 100%;
-      background: white;
+      background: #ffffff;
       border-collapse: collapse;
-      box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
-    }
-
-    th,
-    td {
-      padding: 12px;
-      border-bottom: 1px solid #eee;
-      text-align: left;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
     }
 
     th {
-      background: #007bff;
+      background: #0056d6;
       color: white;
+      padding: 14px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    td {
+      padding: 14px;
+      border-bottom: 1px solid #eee;
+      font-size: 15px;
     }
 
     tr:hover {
-      background: #f5f5f5;
+      background: #f3f6ff;
     }
 
     /* Status Badges */
     .badge {
-      padding: 6px 10px;
-      border-radius: 6px;
+      padding: 6px 12px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: bold;
       color: white;
-      font-size: 13px;
     }
 
-    .draft {
-      background: #6c757d;
-    }
+    .draft { background: #4a63ff; }
+    .submitted { background: #00b96b; }
+    .approved { background: #f5c400; color: black; }
+    .rejected { background: #e63946; }
 
-    .submitted {
-      background: #ffc107;
-      color: black;
-    }
-
-    .approved {
-      background: #28a745;
-    }
-
-    .rejected {
-      background: #dc3545;
-    }
-
+    /* Action Buttons */
     .action-btn {
-      padding: 6px 10px;
-      background: #ffc107;
+      padding: 8px 14px;
+      border-radius: 6px;
       border: none;
-      border-radius: 5px;
       cursor: pointer;
+      background: #0056d6;
+      color: white;
+      transition: 0.2s;
     }
-  </style>
 
+    .action-btn:hover {
+      background: #003b99;
+    }
+
+  </style>
 </head>
 
 <body>
 
-  <!-- Sidebar -->
+  <!-- SIDEBAR -->
   <div class="sidebar">
-    <a href="/student/dashboard">Dashboard</a>
-    <a href="/student/assignments">All Assignments</a>
-    <a href="/student/assignments/upload">Upload Assignment</a>
-    <a href="/student/assignments/bulk-upload">Bulk Upload</a>
-    <a href="/auth/logout" style="color:red;">Logout</a>
+    <div class="sidebar-title">Student Panel</div>
+
+    <button onclick="location.href='/student/dashboard'" class="menu-btn">
+      <span class="material-icons">dashboard</span>
+      Dashboard
+    </button>
+
+    <button onclick="location.href='/student/assignments'" class="menu-btn">
+      <span class="material-icons">folder</span>
+      My Assignments
+    </button>
+
+    <!-- <button onclick="location.href='/student/assignments/upload'" class="menu-btn">
+      <span class="material-icons">upload_file</span>
+      Upload Assignment
+    </button> -->
+
+    <button onclick="location.href='/student/assignments/bulk-upload'" class="menu-btn">
+      <span class="material-icons">file_upload</span>
+       Upload Assignments
+    </button>
+
+    <button onclick="location.href='/auth/logout'" class="menu-btn logout">
+      <span class="material-icons">logout</span>
+      Logout
+    </button>
   </div>
 
-  <!-- Main -->
+  <!-- MAIN CONTENT -->
   <div class="main">
 
     <h1>My Assignments</h1>
 
-    <!-- Filters -->
+    <!-- Filter -->
     <form class="filters" method="GET" action="/student/assignments">
       <select name="status" onchange="this.form.submit()">
         <option value="">All Status</option>
@@ -147,7 +199,7 @@
       </select>
     </form>
 
-    <!-- Assignments Table -->
+    <!-- TABLE -->
     <table>
       <tr>
         <th>Title</th>
@@ -155,16 +207,16 @@
         <th>Status</th>
         <th>Submitted Date</th>
         <th>Reviewer</th>
-        <th>Action</th> <!-- NEW COLUMN -->
+        <th>Action</th>
       </tr>
 
       <% if (assignments.length > 0) { %>
         <% assignments.forEach(a => { %>
 
           <tr>
-            <!-- Clickable Title only -->
+            <!-- Clickable title -->
             <td>
-              <a href="/student/assignments/<%= a._id %>" style="text-decoration:none;color:#007bff;">
+              <a href="/student/assignments/<%= a._id %>" style="text-decoration:none;color:#0056d6;">
                 <%= a.title %>
               </a>
             </td>
@@ -181,33 +233,32 @@
 
             <td><%= a.reviewer ? a.reviewer.name : "Not Assigned" %></td>
 
-            <!-- ACTION BUTTON -->
             <td>
-  <% if (a.status === "draft") { %>
-    <a href="/student/assignments/<%= a._id %>/submit">
-      <button class="action-btn">Submit for Review</button>
-    </a>
-  <% } else if (a.status === "rejected") { %>
-    <a href="/student/assignments/<%= a._id %>/resubmit">
-      <button class="action-btn" style="background:#17a2b8;">Resubmit</button>
-    </a>
-  <% } else { %>
-    -
-  <% } %>
-</td>
+              <% if (a.status === "draft") { %>
+                <a href="/student/assignments/<%= a._id %>/submit">
+                  <button class="action-btn">Submit</button>
+                </a>
 
+              <% } else if (a.status === "rejected") { %>
+                <a href="/student/assignments/<%= a._id %>/resubmit">
+                  <button class="action-btn" style="background:#00b4d8;">Resubmit</button>
+                </a>
+
+              <% } else { %>
+                -
+              <% } %>
+            </td>
 
           </tr>
 
         <% }) %>
-      <% } else { %>
 
+      <% } else { %>
         <tr>
           <td colspan="6" style="text-align:center; padding:20px;">
             No assignments found.
           </td>
         </tr>
-
       <% } %>
 
     </table>

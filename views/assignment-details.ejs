@@ -4,85 +4,166 @@
   <meta charset="UTF-8" />
   <title>Assignment Details</title>
 
+  <!-- ICONS -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
   <style>
     body {
-      font-family: Arial, sans-serif;
       margin: 0;
-      background: #f6f8fb;
+      font-family: 'Segoe UI', Arial;
+      background: #eef2f7;
       display: flex;
-    }
-
-    /* Sidebar */
-    .sidebar {
-      width: 220px;
-      background: #fff;
-      padding: 20px;
-      border-right: 1px solid #ddd;
       height: 100vh;
+      overflow: hidden;
     }
 
-    .sidebar a {
-      display: block;
-      padding: 10px;
-      margin-bottom: 10px;
-      background: #f2f2f2;
+    /* ===================== SIDEBAR ===================== */
+    .sidebar {
+      width: 240px;
+      background: #ffffff;
+      padding: 30px 20px;
+      border-right: 1px solid #dce3ee;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.05);
+    }
+
+    .sidebar-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #0056d6;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .menu-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: #f7f9fb;
+      border-radius: 12px;
+      cursor: pointer;
       text-decoration: none;
-      border-radius: 6px;
       color: #333;
+      font-size: 15px;
+      transition: 0.2s;
     }
 
+    .menu-btn:hover {
+      background: #0056d6;
+      color: white;
+      transform: translateX(4px);
+    }
+
+    .logout {
+      color: red !important;
+      font-weight: bold;
+    }
+
+    /* ===================== MAIN ===================== */
     .main {
       flex: 1;
-      padding: 35px;
+      padding: 40px;
+      overflow-y: auto;
     }
 
-    .box {
+    .card {
       background: white;
-      padding: 25px;
-      border-radius: 10px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-bottom: 25px;
+      animation: fadeIn 0.2s ease-in-out;
     }
 
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2 {
+      margin-top: 0;
+      color: #003b99;
+    }
+
+    /* Status badges */
     .status-badge {
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-weight: bold;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
       color: white;
+      font-weight: bold;
     }
 
     .draft { background:#6c757d; }
     .submitted { background:#ffc107; color:black; }
     .approved { background:#28a745; }
     .rejected { background:#dc3545; }
+    .forwarded { background:#0dcaf0; color:black; }
 
+    /* Timeline */
     .timeline {
       margin-top: 20px;
-      border-left: 3px solid #007bff;
+      border-left: 3px solid #0056d6;
       padding-left: 20px;
     }
 
     .entry {
       margin-bottom: 20px;
+      position: relative;
+    }
+
+    .entry:before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      background: #0056d6;
+      border-radius: 50%;
+      position: absolute;
+      left: -28px;
+      top: 4px;
     }
 
     .entry-title {
       font-weight: bold;
+      font-size: 15px;
     }
 
     .entry-date {
-      color: gray;
-      font-size: 13px;
+      font-size: 12px;
+      color: #777;
+      margin-bottom: 5px;
     }
 
     .current-reviewer {
       background: #e8fff1;
-      padding: 15px;
-      border-radius: 8px;
-      color: #0f5132;
-      font-weight: bold;
       border-left: 4px solid #28a745;
+      padding: 15px;
+      border-radius: 10px;
+      font-weight: bold;
+      color: #0f5132;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     }
+
+    a.download-btn {
+      padding: 10px 16px;
+      background: #0056d6;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    a.download-btn:hover {
+      background: #003b99;
+      transform: translateY(-2px);
+    }
+
   </style>
 </head>
 
@@ -90,37 +171,55 @@
 
   <!-- Sidebar -->
   <div class="sidebar">
-    <a href="/student/dashboard">Dashboard</a>
-    <a href="/student/assignments">All Assignments</a>
-    <a href="/auth/logout">Logout</a>
+    <div class="sidebar-title">Student Panel</div>
+
+    <a class="menu-btn" href="/student/dashboard">
+      <span class="material-icons">dashboard</span> Dashboard
+    </a>
+
+    <a class="menu-btn" href="/student/assignments">
+      <span class="material-icons">folder</span> My Assignments
+    </a>
+
+    <!-- <a class="menu-btn" href="/student/assignments/upload">
+      <span class="material-icons">upload_file</span> Upload Assignment
+    </a> -->
+
+    <a class="menu-btn" href="/student/assignments/bulk-upload">
+      <span class="material-icons">file_upload</span> Bulk Upload
+    </a>
+
+    <a class="menu-btn logout" href="/auth/logout">
+      <span class="material-icons">logout</span> Logout
+    </a>
   </div>
 
-  <!-- Main Section -->
+  <!-- Main -->
   <div class="main">
 
     <!-- Assignment Overview -->
-    <div class="box">
+    <div class="card">
       <h1><%= assignment.title %></h1>
 
       <p><strong>Description:</strong> <%= assignment.description || "No description" %></p>
 
       <p>
         <strong>File:</strong>
-        <a href="/student/assignments/<%= assignment._id %>/download" target="_blank">
-          Download File
+        <a class="download-btn" href="/student/assignments/<%= assignment._id %>/download" target="_blank">
+          <span class="material-icons">download</span> Download PDF
         </a>
       </p>
 
       <p>
-        <strong>Current Status:</strong>
+        <strong>Status:</strong>
         <span class="status-badge <%= assignment.status %>">
           <%= assignment.status.toUpperCase() %>
         </span>
       </p>
     </div>
 
-    <!-- Approval History -->
-    <div class="box">
+    <!-- History -->
+    <div class="card">
       <h2>Approval History</h2>
 
       <div class="timeline">
@@ -133,20 +232,15 @@
           <div class="entry">
 
             <div class="entry-title">
-              <%= h.action.toUpperCase() %> —
-              <%= h.reviewer ? h.reviewer.name : "System" %>
+              <%= h.action.toUpperCase() %> — <%= h.reviewer ? h.reviewer.name : "System" %>
             </div>
 
             <div class="entry-date">
               <%= h.date.toDateString() %>
             </div>
 
-            <% if (h.remark) { %>
-              <p><strong>Remark:</strong> <%= h.remark %></p>
-            <% } %>
-
-            <% if (h.signature) { %>
-              <p><strong>Signature:</strong> <%= h.signature %></p>
+            <% if (h.remarks) { %>
+              <p><strong>Remarks:</strong> <%= h.remarks %></p>
             <% } %>
 
           </div>
@@ -155,10 +249,10 @@
       </div>
     </div>
 
-    <!-- Current Reviewer -->
     <% if (assignment.reviewer) { %>
       <div class="current-reviewer">
-        Current Reviewer: <%= assignment.reviewer.name %> (<%= assignment.reviewer.role.toUpperCase() %>)
+        Reviewer: <%= assignment.reviewer.name %>  
+        (<%= assignment.reviewer.role.toUpperCase() %>)
       </div>
     <% } %>
 

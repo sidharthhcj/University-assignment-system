@@ -1,95 +1,186 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
   <title>HOD Dashboard</title>
+
+  <!-- GOOGLE ICONS -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
   <style>
     body {
-      font-family: Arial;
-      background: #f8f9fa;
       margin: 0;
+      font-family: 'Segoe UI', Arial;
+      background: #eef2f7;
       display: flex;
-    }
-
-    .sidebar {
-      width: 220px;
-      background: white;
-      padding: 20px;
-      border-right: 1px solid #ddd;
       height: 100vh;
+      overflow: hidden;
     }
 
-    .sidebar a {
-      display: block;
-      padding: 10px;
-      margin-bottom: 10px;
-      background: #f2f2f2;
+    /* SIDEBAR */
+    .sidebar {
+      width: 240px;
+      background: white;
+      padding: 30px 20px;
+      border-right: 1px solid #dce3ee;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .sidebar-title {
+      font-size: 20px;
+      font-weight: bold;
+      text-align: center;
+      color: #0056d6;
+      margin-bottom: 15px;
+    }
+
+    .menu-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: #f5f7fa;
+      border-radius: 10px;
+      font-size: 15px;
       text-decoration: none;
       color: #333;
-      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
     }
 
-    .sidebar a:hover {
-      background: #007bff;
+    .menu-btn:hover {
+      background: #0056d6;
       color: white;
+      transform: translateX(5px);
     }
 
+    .logout {
+      color: red !important;
+    }
+
+    /* MAIN CONTENT */
     .main {
       flex: 1;
-      padding: 30px;
+      padding: 40px;
+      overflow-y: auto;
     }
 
-    .stats {
-      display: flex;
-      gap: 20px;
+    h1 {
+      color: #003b99;
       margin-bottom: 25px;
     }
 
-    .card {
-      padding: 20px;
-      width: 200px;
-      border-radius: 10px;
-      background: white;
-      text-align: center;
-      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    /* DASHBOARD CARDS */
+    .stats {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
-    .pending { background:#fff4d6; }
-    .total { background:#d6f5ff; }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      width: 230px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      animation: fadeIn 0.2s ease-in-out;
+    }
 
+    .card h3 {
+      color: #555;
+      margin-top: 0;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 40px;
+      color: #003b99;
+    }
+
+    .pending {
+      background: #fff4d6;
+    }
+
+    .total {
+      background: #d6f5ff;
+    }
+
+    /* ANIMATION */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ASSIGNMENT LIST CARD */
     .assignment-box {
       background: white;
-      padding: 15px;
-      margin-bottom: 12px;
-      border-radius: 8px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      margin-bottom: 15px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 0 4px rgba(0,0,0,0.1);
+      transition: 0.2s;
     }
 
+    .assignment-box:hover {
+      background: #f7faff;
+      transform: translateY(-3px);
+    }
+
+    .assignment-box small {
+      color: #777;
+    }
+
+    /* BUTTON */
     button {
-      padding: 7px 15px;
+      padding: 8px 15px;
       border: none;
-      border-radius: 6px;
+      border-radius: 8px;
       cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s;
     }
 
-    .review-btn { background: #007bff; color: white; }
+    .review-btn {
+      background: #0056d6;
+      color: white;
+    }
+
+    .review-btn:hover {
+      background: #003c9e;
+    }
   </style>
 </head>
 
 <body>
 
+  <!-- SIDEBAR -->
   <div class="sidebar">
-    <a href="/hod/dashboard">Dashboard</a>
-    <a href="/auth/logout" style="color:red;">Logout</a>
+    <div class="sidebar-title">HOD Panel</div>
+
+    <a href="/hod/dashboard" class="menu-btn">
+      <span class="material-icons">dashboard</span> Dashboard
+    </a>
+
+    <a href="/auth/logout" class="menu-btn logout">
+      <span class="material-icons">logout</span> Logout
+    </a>
   </div>
 
+  <!-- MAIN CONTENT -->
   <div class="main">
+
     <h1>HOD Dashboard</h1>
 
+    <!-- STATISTICS -->
     <div class="stats">
+
       <div class="card pending">
         <h3>Forwarded Pending</h3>
         <h2><%= stats.pending %></h2>
@@ -99,9 +190,10 @@
         <h3>Total Assignments</h3>
         <h2><%= stats.total %></h2>
       </div>
+
     </div>
 
-    <h2>Assignments Forwarded to You</h2>
+    <h2 style="margin-top: 35px; color:#003b99;">Assignments Forwarded to You</h2>
 
     <% if (assignments.length === 0) { %>
       <p>No forwarded assignments found.</p>
@@ -109,10 +201,11 @@
 
     <% assignments.forEach(a => { %>
       <div class="assignment-box">
+
         <div>
-          <b><%= a.title %></b><br>
-          Student: <%= a.student.name %><br>
-          Previous Reviewer: <%= a.reviewer?.name %>
+          <b><%= a.title %></b> <br>
+          <small>Student: <%= a.student.name %></small> <br>
+          <small>Previous Reviewer: <%= a.reviewer?.name %></small>
         </div>
 
         <div>
@@ -120,9 +213,11 @@
             <button class="review-btn">Review</button>
           </a>
         </div>
+
       </div>
     <% }) %>
 
   </div>
+
 </body>
 </html>
